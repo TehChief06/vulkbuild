@@ -7,6 +7,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          repository: shan18/llama.cpp
+          ref: nemotron-academia
 
       - name: Install Vulkan SDK
         uses: humbletim/setup-vulkan-sdk@v1.3.0
