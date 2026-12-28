@@ -1,0 +1,26 @@
+name: Build Dory2 Windows Vulkan
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Vulkan SDK
+        uses: humbletim/setup-vulkan-sdk@v1.3.0
+        with:
+          vulkan-version: 1.3.296.0
+          vulkan-components: Vulkan-Headers, Vulkan-Loader
+
+      - name: Configure & Build
+        run: |
+          cmake -B build -DGGML_VULKAN=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+          cmake --build build --config Release -j
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dory2-win-vulkan-x64
+          path: build/bin/Release/*
